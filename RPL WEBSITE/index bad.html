@@ -1,0 +1,49 @@
+<html>
+<body style="background-color: #fce4ec; font-family: sans-serif;">
+    <center>
+        <div style="background: white; padding: 20px; width: 300px; border-radius: 20px; margin-top: 50px;">
+            <h2 style="color: #d81b60;">Currency Calc ✨</h2>
+            
+            <input type="number" id="a" placeholder="IDR"> <br><br>
+            
+            <select id="p">
+                <option value="1">USD (Dollar)</option>
+                <option value="2">JPY (Yen)</option>
+                <option value="3">EUR (Euro)</option>
+                <option value="4">KRW (Won)</option>
+                <option value="5">GBP (Pound)</option>
+            </select> <br><br>
+            
+            <button onclick="k()" style="background: #ec407a; color: white; border: none; padding: 10px; width: 100%;">Convert Now</button>
+
+            <h3 id="r" style="background: #f8bbd0; padding: 10px; border-radius: 10px; color: #ad1457;">Rp 0</h3>
+        </div>
+    </center>
+
+    <script>
+        // Pelanggaran: Nama fungsi satu huruf (Bad Naming) & SRP (Semua numpuk disini)
+        function k() {
+            var v = document.getElementById("a").value;
+            var c = document.getElementById("p").value;
+            var out = document.getElementById("r");
+
+            // Pelanggaran: Deep Nesting / Arrow Code (If didalam if)
+            if (v != "") {
+                if (c == "1") {
+                    out.innerText = "$" + (v / 15800).toFixed(2);
+                } else if (c == "2") {
+                    out.innerText = "¥" + (v * 0.0095).toFixed(2);
+                } else if (c == "3") {
+                    out.innerText = "€" + (v / 17000).toFixed(2);
+                } else if (c == "4") {
+                    out.innerText = "₩" + (v / 12).toFixed(2);
+                } else if (c == "5") {
+                    out.innerText = "£" + (v / 20000).toFixed(2);
+                }
+            } else {
+                alert("ISI DULU!"); // Pelanggaran: Bad UX
+            }
+        }
+    </script>
+</body>
+</html>
